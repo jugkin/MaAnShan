@@ -16,8 +16,8 @@ namespace MaAnShan
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
-            Console.WriteLine("11111");
+            Application.Run(new LoginForm());
+            
         }
     }
 }

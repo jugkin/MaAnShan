@@ -31,14 +31,12 @@
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.button1 = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.menUC1 = new MaAnShan.UserControls.MenUC();
-            this.menUC2 = new MaAnShan.UserControls.MenUC();
-            this.menUC3 = new MaAnShan.UserControls.MenUC();
-            this.menUC4 = new MaAnShan.UserControls.MenUC();
+            this.button2 = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
@@ -72,6 +70,7 @@
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 240F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.Controls.Add(this.flowLayoutPanel1, 0, 0);
+            this.tableLayoutPanel2.Controls.Add(this.panel2, 1, 0);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel2.Location = new System.Drawing.Point(3, 83);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
@@ -84,19 +83,26 @@
             // flowLayoutPanel1
             // 
             this.flowLayoutPanel1.Controls.Add(this.button1);
-            this.flowLayoutPanel1.Controls.Add(this.menUC1);
-            this.flowLayoutPanel1.Controls.Add(this.menUC2);
-            this.flowLayoutPanel1.Controls.Add(this.menUC3);
-            this.flowLayoutPanel1.Controls.Add(this.menUC4);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(0);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(240, 561);
             this.flowLayoutPanel1.TabIndex = 0;
+            this.flowLayoutPanel1.Paint += new System.Windows.Forms.PaintEventHandler(this.flowLayoutPanel1_Paint);
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.SystemColors.Info;
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel2.Location = new System.Drawing.Point(243, 3);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(1217, 555);
+            this.panel2.TabIndex = 1;
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.button2);
             this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Controls.Add(this.pictureBox2);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -145,45 +151,15 @@
             this.pictureBox2.TabStop = false;
             this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click);
             // 
-            // menUC1
+            // button2
             // 
-            this.menUC1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(40)))), ((int)(((byte)(45)))));
-            this.menUC1.Location = new System.Drawing.Point(0, 50);
-            this.menUC1.Margin = new System.Windows.Forms.Padding(0);
-            this.menUC1.MenucText = "首页";
-            this.menUC1.Name = "menUC1";
-            this.menUC1.Size = new System.Drawing.Size(240, 50);
-            this.menUC1.TabIndex = 1;
-            // 
-            // menUC2
-            // 
-            this.menUC2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(40)))), ((int)(((byte)(45)))));
-            this.menUC2.Location = new System.Drawing.Point(0, 100);
-            this.menUC2.Margin = new System.Windows.Forms.Padding(0);
-            this.menUC2.MenucText = "设置";
-            this.menUC2.Name = "menUC2";
-            this.menUC2.Size = new System.Drawing.Size(240, 50);
-            this.menUC2.TabIndex = 2;
-            // 
-            // menUC3
-            // 
-            this.menUC3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(40)))), ((int)(((byte)(45)))));
-            this.menUC3.Location = new System.Drawing.Point(0, 150);
-            this.menUC3.Margin = new System.Windows.Forms.Padding(0);
-            this.menUC3.MenucText = "权限";
-            this.menUC3.Name = "menUC3";
-            this.menUC3.Size = new System.Drawing.Size(240, 50);
-            this.menUC3.TabIndex = 3;
-            // 
-            // menUC4
-            // 
-            this.menUC4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(40)))), ((int)(((byte)(45)))));
-            this.menUC4.Location = new System.Drawing.Point(0, 200);
-            this.menUC4.Margin = new System.Windows.Forms.Padding(0);
-            this.menUC4.MenucText = "你好";
-            this.menUC4.Name = "menUC4";
-            this.menUC4.Size = new System.Drawing.Size(240, 50);
-            this.menUC4.TabIndex = 4;
+            this.button2.Location = new System.Drawing.Point(1098, 13);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(117, 64);
+            this.button2.TabIndex = 2;
+            this.button2.Text = "button2";
+            this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // Form1
             // 
@@ -193,6 +169,7 @@
             this.Controls.Add(this.tableLayoutPanel1);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel2.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
@@ -212,10 +189,8 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Button button1;
-        private UserControls.MenUC menUC1;
-        private UserControls.MenUC menUC2;
-        private UserControls.MenUC menUC3;
-        private UserControls.MenUC menUC4;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button button2;
     }
 }
 
